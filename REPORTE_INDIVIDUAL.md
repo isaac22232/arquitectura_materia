@@ -7,7 +7,7 @@
 | Dato                            | Información                                                                                                                                                                       |
 | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Nombre de quien entrega         | `Saúl Isaac Jaime Partida`                                                                                                                                                        |
-| Grupo y equipo, si aplica       | `Semiescolarisado`                                                                                                                                                                |
+| Grupo y equipo, si aplica       | `Semiescolarizado`                                                                                                                                                                |
 | Repositorio o copia evaluada    | `https://github.com/isaac22232/arquitectura_materia.git` (copia local en `C:\Users\Isaac\Desktop\Arquitectura\arquitectura_materia`, originada de `jrruiz68/lambda-architecture`) |
 | Rama                            | `main`                                                                                                                                                                            |
 | Commit inicial                  | `dfe5b77558e33b5f031c0d0f2b9b53c49bb91c28` (`2026-12-05`, estado base exacto del commit original `a2ca3352d23c54177fd803e36bf2fa8d7bb72abf` del `2026-09-08`)                     |
