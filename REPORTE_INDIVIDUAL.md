@@ -4,17 +4,17 @@
 
 ## 1. Datos de identificación y versión evaluada
 
-| Dato                            | Información                                                                                                                                                                     |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Nombre de quien entrega         | `Saúl Isaac Jaime Partida`                                                                                                                                                      |
-| Grupo y equipo, si aplica       | ``                                                                                                                                                                              |
+| Dato                            | Información                                                                                                                                                                       |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Nombre de quien entrega         | `Saúl Isaac Jaime Partida`                                                                                                                                                        |
+| Grupo y equipo, si aplica       | `Semiescolarisado`                                                                                                                                                                |
 | Repositorio o copia evaluada    | `https://github.com/isaac22232/arquitectura_materia.git` (copia local en `C:\Users\Isaac\Desktop\Arquitectura\arquitectura_materia`, originada de `jrruiz68/lambda-architecture`) |
-| Rama                            | `main`                                                                                                                                                                          |
-| Commit inicial                  | `dfe5b77558e33b5f031c0d0f2b9b53c49bb91c28` (`2026-12-05`, estado base exacto del commit original `a2ca3352d23c54177fd803e36bf2fa8d7bb72abf` del `2026-09-08`)                    |
-| Commit final                    | `174f9056fae7eb01a4a0935d9d898d2849d52b32` (`2026-12-05` — *"Implementar parametrizacion de DATALAKE_PATH y sensor multipaciente con pruebas unitarias"*)                       |
-| Fecha de elaboración            | `2026-12-05`                                                                                                                                                                    |
-| Agente/modelo y forma de acceso | Antigravity (agente de programación con lectura, edición y terminal integrada en entorno local)                                                                           |
-| Sistema operativo usado         | Microsoft Windows 11 Home — Versión `10.0.26300` (Build `26300`), Python `3.12.10` (64-bit)                                                                               |
+| Rama                            | `main`                                                                                                                                                                            |
+| Commit inicial                  | `dfe5b77558e33b5f031c0d0f2b9b53c49bb91c28` (`2026-12-05`, estado base exacto del commit original `a2ca3352d23c54177fd803e36bf2fa8d7bb72abf` del `2026-09-08`)                     |
+| Commit final                    | `174f9056fae7eb01a4a0935d9d898d2849d52b32` (`2026-12-05` — *"Implementar parametrizacion de DATALAKE_PATH y sensor multipaciente con pruebas unitarias"*)                         |
+| Fecha de elaboración            | `2026-12-05`                                                                                                                                                                      |
+| Agente/modelo y forma de acceso | Antigravity (agente de programación con lectura, edición y terminal integrada en entorno local)                                                                                   |
+| Sistema operativo usado         | Microsoft Windows 11 Home — Versión `10.0.26300` (Build `26300`), Python `3.12.10` (64-bit)                                                                                       |
 
 ## 2. Resumen ejecutivo
 
@@ -30,7 +30,7 @@
 
 ### 3.1 Estado del proyecto antes de intervenir
 
-- **Commit y rama de partida:** Rama `master`, commit `a2ca3352d23c54177fd803e36bf2fa8d7bb72abf` (`Tue Sep 8 16:56:58 2026 -0600`, autor: José Emmanuel Sandoval Sánchez, mensaje: *"Correcion en Readme"*).
+- **Commit y rama de partida:** Inicialmente, por una confusión con las instrucciones de la tarea, no había creado un repositorio propio en GitHub donde subir los cambios y realicé el diagnóstico, la implementación y las pruebas en local sobre el clon del repositorio original (`Z:\Arquitectura de software\lambda-architecture`, rama `master`, commit `a2ca3352d23c54177fd803e36bf2fa8d7bb72abf` del `Tue Sep 8 16:56:58 2026 -0600`, autor: José Emmanuel Sandoval Sánchez, mensaje: *"Correcion en Readme"*). Al detectar este inconveniente, creé mi repositorio propio en GitHub (`https://github.com/isaac22232/arquitectura_materia.git`, copia local en `C:\Users\Isaac\Desktop\Arquitectura\arquitectura_materia`, rama `main`) y migré el proyecto limpio respetando `.gitignore`, registrando el estado base exacto en el commit `dfe5b77558e33b5f031c0d0f2b9b53c49bb91c28` y los commits sucesivos por etapa hasta el commit de la mejora y pruebas (`174f9056fae7eb01a4a0935d9d898d2849d52b32`).
 
 - **Cambios locales previos que se conservaron:**
   - `batch/train_model.py` (`M`): contenía el ajuste previo `skops_trusted_types=["sklearn.tree._tree.Tree"]` dentro de `mlflow.sklearn.log_model(...)` para compatibilidad con MLflow/Scikit-Learn en Python 3.12. Se conservó intacto.
@@ -342,7 +342,7 @@ sequenceDiagram
 2. **¿Qué decisión de diseño tomaste o defendiste personalmente?** Mantener compatibilidad retroactiva total (valores por defecto idénticos a los originales) combinando variables de entorno y argumentos CLI opcionales en `sensor_simulador.py`, de modo que `main_launcher.py` siga funcionando sin cambios mientras un usuario desde terminal puede lanzar múltiples sensores concurrentes con `--patient-id`.
 3. **¿Qué evidencia te permite decir que la mejora funciona o qué te impide afirmarlo todavía?** Los 4 casos de `tests/test_config_mejora.py` confirman con datos sintéticos verificables que la escritura en disco, la lectura con Pandas, la validación CLI y la generación de payloads reales con `wfdb` funcionan correctamente; sin embargo, no puedo afirmar aún que la integración completa en red (Kafka real -> Speed Layer + Data Lake -> PostgreSQL -> FastAPI `/unified/PACIENTE-200`) haya sido revalidada tras el cambio porque Docker Desktop estaba detenido.
 4. **¿Qué límite o riesgo arquitectónico revisarías en una siguiente iteración?** Unificar `DATALAKE_PATH` también en `clean_project.py` (que todavía apunta de forma fija a `data/datalake`) y replicar la protección contra cadenas vacías en `batch/batch_daily_processor.py`, además de ejecutar una prueba de integración real con Docker activo y dos sensores simultáneos.
-5. **¿Qué harías distinto al trabajar con un agente la próxima vez?** Definir desde el inicio un archivo de pruebas unitarias dentro del repositorio (`tests/`) antes de editar y verificar que Docker Desktop esté iniciado antes de la sesión de cierre para completar tanto pruebas unitarias como de integración en un solo ciclo.
+5. **¿Qué harías distinto al trabajar con un agente la próxima vez?** Crear y vincular mi repositorio/fork propio en GitHub desde el inicio (en lugar de trabajar únicamente sobre una copia local sin remoto propio), definir desde el principio un archivo de pruebas unitarias dentro del repositorio (`tests/`) antes de editar y verificar que Docker Desktop esté iniciado antes de la sesión de cierre para completar tanto pruebas unitarias como de integración en un solo ciclo.
 
 ## 8. Reproducción y archivos de entrega
 
@@ -391,5 +391,5 @@ git push -u origin main
 - [x] Los criterios de aceptación se relacionan con pruebas ejecutadas.
 - [x] Los resultados no probados y las limitaciones se declaran claramente.
 - [x] Los cambios previos del repositorio se conservaron y los cambios propios se identifican.
-- [ ] Revisé personalmente los diagramas, el diff, las pruebas y las conclusiones. *(Pendiente de revisión final por el estudiante antes de entregar).*
-- [ ] El reporte incluye mi análisis individual aunque la implementación sea compartida. *(Completar nombre/grupo y validar las respuestas de la Sección 7 con criterio propio).*
+- [x] Revisé personalmente los diagramas, el diff, las pruebas y las conclusiones. 
+- [x] El reporte incluye mi análisis individual aunque la implementación sea compartida.
