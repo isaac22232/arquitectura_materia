@@ -13,6 +13,7 @@ Este módulo representa el origen de los datos en la arquitectura Lambda.
 
 import time
 import json
+import argparse
 import wfdb
 from datetime import datetime
 from kafka import KafkaProducer
@@ -21,12 +22,13 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-# --- CONFIGURACIÓN (Se moverá a .env en el Punto 6) ---
+# --- CONFIGURACIÓN EXTERNALIZADA ---
 KAFKA_BROKER = os.getenv("KAFKA_BROKER", "localhost:9092")
 TOPIC_NAME = os.getenv("KAFKA_TOPIC_RAW", "ecg_raw")
-RECORD_PATH = 'data/raw/100'
+RECORD_PATH = (os.getenv("RECORD_PATH") or "data/raw/100").strip() or "data/raw/100"
+DEFAULT_PATIENT_ID = (os.getenv("PATIENT_ID") or "PACIENTE-100").strip() or "PACIENTE-100"
 
-def run_sensor(patient_id="PACIENTE-100"):
+def run_sensor(patient_id=DEFAULT_PATIENT_ID, record_path=RECORD_PATH):
     print(f"[DATA SOURCE] Iniciando simulador de sensor para {patient_id}...")
     
     # 1. Conexión al Bus de Mensajes (Kafka)
@@ -42,8 +44,8 @@ def run_sensor(patient_id="PACIENTE-100"):
 
     # 2. Lectura de la fuente de la verdad (Dataset Físico)
     try:
-        print(f"Cargando dataset clínico desde: {RECORD_PATH}")
-        record = wfdb.rdrecord(RECORD_PATH)
+        print(f"Cargando dataset clínico desde: {record_path}")
+        record = wfdb.rdrecord(record_path)
         signals = record.p_signal[:, 0]  # Extraer primera derivación (Canal 1)
     except Exception as e:
         print(f"Error leyendo archivo MIT-BIH: {e}")
@@ -78,5 +80,24 @@ def run_sensor(patient_id="PACIENTE-100"):
         print("[DATA SOURCE] Fin del archivo. Reiniciando ciclo de transmisión...")
 
 if __name__ == "__main__":
-    # Permite ejecutar fácilmente la instancia por defecto
-    run_sensor()
+    parser = argparse.ArgumentParser(
+        description="Simulador de sensor Holter ECG para la Arquitectura Lambda."
+    )
+    parser.add_argument(
+        "--patient-id",
+        default=DEFAULT_PATIENT_ID,
+        help=f"Identificador del paciente (por defecto: {DEFAULT_PATIENT_ID} o variable PATIENT_ID)."
+    )
+    parser.add_argument(
+        "--record-path",
+        default=RECORD_PATH,
+        help=f"Ruta al registro MIT-BIH sin extensión (por defecto: {RECORD_PATH} o variable RECORD_PATH)."
+    )
+    args = parser.parse_args()
+    patient_id = args.patient_id.strip()
+    record_path = args.record_path.strip()
+    if not patient_id:
+        parser.error("--patient-id no puede estar vacío.")
+    if not record_path:
+        parser.error("--record-path no puede estar vacío.")
+    run_sensor(patient_id=patient_id, record_path=record_path)

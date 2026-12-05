@@ -21,7 +21,7 @@ load_dotenv()
 # --- CONFIGURACIÓN EXTERNALIZADA ---
 KAFKA_BROKER = os.getenv("KAFKA_BROKER", "localhost:9092")
 TOPIC_INPUT = os.getenv("KAFKA_TOPIC_RAW", "ecg_raw")
-DATALAKE_BASE = 'data/datalake'
+DATALAKE_BASE = (os.getenv("DATALAKE_PATH") or "data/datalake").strip() or "data/datalake"
 
 def run_datalake_ingestion():
     print(f"[DATA LAKE] Iniciando ingesta persistente desde {KAFKA_BROKER}...")
